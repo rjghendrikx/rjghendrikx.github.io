@@ -115,6 +115,5 @@ Built software platform for real-time signal acquisition and analysis for light-
 ## Contact
 
 - Email: info@ruudhendrikx.nl
-- Phone: +31 6 14 28 61 45
 - LinkedIn: https://linkedin.com/in/rjghx/
 - Website: https://ruudhendrikx.nl
