@@ -239,7 +239,8 @@
  "status": {
   "loading": "Loading the room…",
   "no_webgl": "This browser cannot draw the 3D room (no WebGL), so this is a still of it.",
-  "failed": "The 3D room did not load, so this is a still of it."
+  "failed": "The 3D room did not load, so this is a still of it.",
+  "lost": "The graphics stopped for a moment, so this is a still of the room. It comes back by itself."
  },
  "hints": {
   "first_touch": "Tap anything",
@@ -462,6 +463,7 @@
    {
     "kicker": "Reading",
     "title": "The books",
+    "bare": true,
     "body": "The books on the cabinet under the window, and one open on the desk: McGilchrist, Abram, Koch, Kastrup, Schopenhauer, Faggin, Hoffman, Bohm, Lane, Feynman, Hawking, Wolfram, Hertog. His definition: consciousness turns raw information into felt, meaningful experience, not reducible to syntax. AI trains on the last, most compressed layer. The map is not the territory."
    }
   ],
@@ -1279,7 +1281,7 @@
    "title": "Then I Am Myself the World",
    "author": "Christof Koch",
    "year": "",
-   "line": "Very clever, and nobody home. He drew the graph."
+   "line": "Measured everything. Found the measurer."
   },
   "feeling": {
    "title": "The Feeling of Life Itself",
@@ -1386,7 +1388,7 @@
    "title": "The Spell of the Sensuous",
    "author": "David Abram",
    "year": "",
-   "line": "Third compression of the real thing. Lossy. Worth it."
+   "line": "∀vant la lettre."
   },
   "nks": {
    "title": "A New Kind of Science",

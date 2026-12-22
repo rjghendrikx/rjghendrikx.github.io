@@ -707,8 +707,7 @@ export default function mount(live) {
     keepAll();
     controls(); mixAudio(); live.render();
   }
-  const live_ = document.querySelector('[role="status"]');
-  const status = (s) => { if (live_ && !live.gate) live_.textContent = s; };
+  const status = (s) => { if (!live.gate) live.say?.(s); };
 
   let lastHit = null, deckHit = 0;
   const nearestDeck = (x) => (Math.abs(x - D.xdj_deck_x[0]) <= Math.abs(x - D.xdj_deck_x[1]) ? 0 : 1);

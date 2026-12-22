@@ -228,6 +228,13 @@ function addPropGlass(scene) {
   return glass;
 }
 
+function say(text) {
+  const el = document.querySelector('.view-status');
+  if (!el) return;
+  el.textContent = '';
+  setTimeout(() => { el.textContent = text; }, 50);
+}
+
 function stillLine(text) {
   const s = document.querySelector('.status');
   if (s) { s.textContent = text; s.hidden = false; }
@@ -241,6 +248,10 @@ async function start() {
   renderer.toneMapping = THREE.NoToneMapping;
   renderer.setPixelRatio(GATE ? 1 : Math.min(devicePixelRatio, 2));
   document.querySelector('.stage').appendChild(renderer.domElement);
+  renderer.domElement.addEventListener('webglcontextlost', () => {
+    root.classList.remove('ready'); stillLine(C.status.lost); state.mode = 'lost';
+  });
+  renderer.domElement.addEventListener('webglcontextrestored', () => location.reload());
 
   const gltf = await new GLTFLoader().setMeshoptDecoder(MeshoptDecoder).loadAsync(MODEL_URL);
   const scene = gltf.scene;
@@ -996,7 +1007,7 @@ async function start() {
 
   await Promise.all(loads);
   const layers = LIVE ? await mountLayers({ THREE, scene, camera, renderer, byName, gate: GATE, reduceMotion, picks,
-    params, root, view: () => current.id, render: () => { needsRender = true; }, clickAt, resolveAt, intentAt, cursorOf,
+    params, root, view: () => current.id, render: () => { needsRender = true; }, say, clickAt, resolveAt, intentAt, cursorOf,
     moving: () => !!tween, go: (id, ...a) => (CASES[id]?.in ? openCase(id) : go(id, ...a)), card: (c) => showCase(current.id, c), panning: () => controls.enablePan, where: hotOf, intent: (x, y, touch) => intentAt(resolveAt(x, y), x, y, touch), cardOf: (id) => (!CASES[id] && (CAPTION_OF[id] ?? BARE_OF[id])) || null,
     hot: (o) => caseOf(topOf(o)) ?? hot.get(topOf(o)) ?? null, below: (o) => { const b = HOT_BELOW[topOf(o)?.name]; return b && views.some((v) => v.id === b.id) ? b : null; }, label: (id) => viewOf(id)?.label ?? OWN_TAG[id] ?? id, own: (id) => !!OWN_TAG[id], home: home.id, inRoom: () => inRoom(),
     pxPerMetre: () => { const a = innerWidth / innerHeight, t = Math.tan(THREE.MathUtils.degToRad(home.fov) / 2) * (a >= heroAspect ? 1 : Math.min(heroAspect / a, PORTRAIT_MAX));
@@ -1183,6 +1194,7 @@ async function start() {
     if (id !== home.id && !GATE && !viewOf(id)?.stand) navHint();
     if (own) openCase(own);
   };
+  if (params.has('perf')) import('./perf.js').then((m) => m.default({ state })).catch((e) => console.warn('room: perf readout', e));
   if (params.has('dev')) import('./dev.js').then((m) => m.default({ params, state, views })).catch((e) => console.warn('room: dev panel', e));
   const narrow = matchMedia('(max-width: 640px)');
   if (views.some((v) => v.id === 'experiment')) addEventListener('room:scan', () => {
@@ -1301,6 +1313,7 @@ async function start() {
   }, { once: true });
 
   state.info = () => { renderer.render(scene, camera); return { ...renderer.info.render, programs: renderer.info.programs.length }; };
+  state.stats = () => ({ ...renderer.info.render, programs: renderer.info.programs.length, dpr: renderer.getPixelRatio() });
   state.coverage = (names, opts = {}) => {
     const W4 = Math.max(1, Math.round(innerWidth / 4)), H4 = Math.max(1, Math.round(innerHeight / 4));
     const rt = new THREE.WebGLRenderTarget(W4, H4);

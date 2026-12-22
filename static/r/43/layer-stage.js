@@ -145,14 +145,6 @@ const FS = `uniform vec3 uWall; uniform vec4 uRoom; uniform vec2 uGlass; uniform
 const TUBE = [1.0, 0.90, 0.78];
 const WARM = [[1.0, 0.55, 0.22], [1.0, 0.62, 0.32], [1.0, 0.70, 0.42], [1.0, 0.77, 0.55]];
 
-const STYLE = `.stage-toggle { font: inherit; font-size: 12px; line-height: 1; color: var(--muted, #b9ab98); background: rgba(20, 17, 15, .55); cursor: pointer;
-  border: 1px solid rgba(239, 230, 218, .16); border-radius: 999px; padding: 6px 10px; transition: color .2s, border-color .2s; }
-.stage-toggle:hover { color: var(--ink, #efe6da); }
-.stage-toggle[aria-pressed="true"] { color: var(--ink, #efe6da); border-color: #c9dcf0; }
-.stage-toggle:focus-visible { outline: 2px solid var(--accent, #e3a35b); outline-offset: 2px; }
-.stage-toggle[hidden] { display: none; }
-.gate .stage-toggle { display: none; }`;
-const SEEN_KEY = 'room.stage';
 
 export default function mount(live) {
   const { THREE, scene, camera, byName, params } = live;
@@ -365,7 +357,7 @@ export default function mount(live) {
   }
 
   const reduce = () => live.reduceMotion.matches;
-  let near = false, forced = params.has('stage'), k = 0, b = 0, settled = true, cost = 0, frames = 0, seen = false, clock = 0, lastF = null;
+  let near = false, forced = params.has('stage'), k = 0, b = 0, settled = true, cost = 0, frames = 0, clock = 0, lastF = null;
   const fwd = new THREE.Vector3();
   const deck = () => live.show;
   function atWindow() {
@@ -377,53 +369,20 @@ export default function mount(live) {
     return d > -0.2 && d < lim && Math.abs(p.x - winC.x) < SIDE && fwd.dot(outward) > OUTWARD;
   }
 
-  const button = document.createElement('button');
-  try { seen = localStorage.getItem(SEEN_KEY) === '1'; } catch {   }
-  if (!live.gate) {
-    const style = document.createElement('style');
-    style.textContent = STYLE;
-    document.head.appendChild(style);
-    button.type = 'button';
-    button.className = 'stage-toggle';
-    button.textContent = 'Light show';
-    button.title = 'The light show on the facades opposite';
-    button.setAttribute('aria-pressed', String(forced));
-    button.setAttribute('aria-label', 'Light show: the University windows opposite as a stage');
-    button.hidden = !seen;
-    button.addEventListener('click', () => { if (deck()?.playing || forced) { deck()?.stop?.(); set(false); } else set(true); sync(); });
-    (document.querySelector('.controls') ?? document.body).appendChild(button);
-  }
-  function discover() {
-    if (seen) return;
-    seen = true;
-    button.hidden = false;
-    dispatchEvent(new Event('resize'));
-    try { localStorage.setItem(SEEN_KEY, '1'); } catch {   }
-  }
   let uniOnly = false;
-  let shown = '';
-  function sync(playing = !!deck()?.playing) {
-    const on = forced || playing, key = `${on}|${playing}`;
-    if (key === shown || live.gate) return;
-    shown = key;
-    button.textContent = on ? 'Stop the show' : 'Light show';
-    button.setAttribute('aria-pressed', String(on));
-    button.setAttribute('aria-label', on ? (playing ? 'Stop the show and the track' : 'Stop the light show on the windows opposite') : 'Light show: the University windows opposite as a stage');
-  }
-  addEventListener('room:deck', () => { sync(); live.render(); });
-  sync();
-  function set(v) { forced = !!v; uniOnly = false; settled = false; sync(); live.render(); return forced; }
+  addEventListener('room:deck', () => live.render());
+  function set(v) { forced = !!v; uniOnly = false; settled = false; live.render(); return forced; }
   function cue({ beat = 0, university = false } = {}) { set(true); uniOnly = !!university; b = Math.max(0, beat); clock = 0; return forced; }
 
   function timed(dt) { const t0 = performance.now(), r = step(dt); cost += performance.now() - t0; frames++; return r; }
   function step(dt) {
     near = atWindow();
-    const playing = !!deck()?.playing, want = forced || playing;
-    sync(playing);
-    if (near && !live.gate) discover();
+    const playing = !!deck()?.playing;
+    if (forced && !params.has('stage') && !playing && !live.moving?.() && !VIEWS.has(live.view())) set(false);
+    const want = forced || playing;
     if (playing) uniOnly = false;
     if (settled && !want && k === 0) return false;
-    if (want) { settled = false; if (k === 0 && !playing && !uniOnly) b = 0; if (!live.gate) discover(); }
+    if (want) { settled = false; if (k === 0 && !playing && !uniOnly) b = 0; }
     const still = reduce(), k0 = k;
     k = clamp(k + (want ? dt / (still ? T_STILL : playing ? 0.6 : T_IN) : -dt / (still ? T_STILL : T_OUT)));
     clock += dt;
@@ -514,7 +473,7 @@ export default function mount(live) {
       grid: () => ({ cols: NC, rows: NF, cells: panels.map((p) => (p.kind === 0 ? [p.c, p.f] : null)) }),
       cost() { const r = { ms: frames ? +(cost / frames).toFixed(4) : 0, frames }; cost = 0; frames = 0; return r; },
       info: () => ({ on: forced || !!deck()?.playing, near, forced, uniOnly, deck: !!deck()?.playing, k: +k.toFixed(3), beat: +(deck()?.playing ? deck().beat : b).toFixed(2),
-        visible: mesh.visible, settled, seen, panels: N, university: offices.length, houses: houses.length, cols: NC, floors: NF,
+        visible: mesh.visible, settled, panels: N, university: offices.length, houses: houses.length, cols: NC, floors: NF,
         pattern: lastF ? `${lastF.kind} ${lastF.secBeat.toFixed(1)}/${lastF.secLen}` : 'none', ramps: [rampO, rampH],
         held: [gov[0].held, gov[1].held], mode: life ? 'life' : 'classic', preset: classic ? 'classic' : follow ? `follow ${follow.mode}` : preset.name, inView,
         life: life ? { ...life.stats, E: +life.stats.E.toFixed(3), hum: +life.stats.hum.toFixed(4), mean: +life.stats.mean.toFixed(4) } : null }),

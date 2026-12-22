@@ -155,7 +155,7 @@ export default function mount(live) {
     spot.button.setAttribute('aria-expanded', String(how !== 'peek'));
     if (how === 'key' || how === 'peek') { if (card.parentNode !== spot.li) spot.li.appendChild(card); }
     else if (card.parentNode !== document.body) document.body.appendChild(card);
-    card.hidden = false;
+    card.hidden = !!spot.bare && how !== 'peek' && how !== 'key';
     if (how === 'pinned' || how === 'key') dispatchEvent(new CustomEvent('room:pick', { detail: spot.name }));
     last.x = NaN;
     fadeIn = { spot, at: frameNo };
@@ -215,7 +215,7 @@ export default function mount(live) {
     return n > 0 ? (L.sum[y1 * W1 + x1] - L.sum[y0 * W1 + x1] - L.sum[y1 * W1 + x0] + L.sum[y0 * W1 + x0]) / n : 0;
   }
   function position() {
-    if (!open) return;
+    if (!open || card.hidden) return;
     const r = canvasBox();
     v.copy(open.anchor).project(camera);
     const behind = v.z > 1;
@@ -332,7 +332,7 @@ export default function mount(live) {
       close: hide,
       placed: () => !!open && !Number.isNaN(last.x) && !fadeIn,
       state: () => ({ open: open?.name ?? null, mode }),
-      hoverable: (name) => { const s = spots.find((x) => x.name === name); return !!s && !leads(s); },
+      hoverable: (name) => { const s = spots.find((x) => x.name === name); return !!s && !s.bare && !leads(s); },
       anchors: () => {
         const r = canvas.getBoundingClientRect();
         const px = (p) => { v.copy(p).project(camera); return v.z > 1 ? null

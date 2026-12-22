@@ -200,6 +200,11 @@ export default function mount(live) {
       g.font = `${p}px ${HAND}`;
       const yy = y + dx * drift + Math.sin(dx / px * wave) * px * 0.035 + (r() - 0.5) * px * 0.05;
       g.globalAlpha = 0.78 + r() * 0.2;
+      if (ch === '\u2200') {
+        const w = g.measureText('A').width;
+        g.save(); g.translate(x + dx + w / 2, yy - p * 0.36); g.rotate(Math.PI); g.fillText('A', -w / 2, p * 0.36); g.restore();
+        last = { x: x + dx, y: yy, w }; dx += w * (0.96 + r() * 0.05); continue;
+      }
       if (ch !== ' ') g.fillText(ch, x + dx, yy);
       last = { x: x + dx, y: yy, w: g.measureText(ch).width };
       dx += g.measureText(ch).width * (ch === ' ' ? 0.9 : 0.96 + r() * 0.05);

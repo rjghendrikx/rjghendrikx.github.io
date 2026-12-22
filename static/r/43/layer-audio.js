@@ -272,7 +272,7 @@ export default function mount(live) {
 
   function setSound(next, remember = true) {
     wanted = next;
-    if (remember) { try { localStorage.setItem(STORE_KEY, next ? 'on' : 'off'); } catch {   } }
+    if (remember) { try { sessionStorage.setItem(STORE_KEY, next ? 'on' : 'off'); } catch {   } }
     button.setAttribute('aria-pressed', String(next));
     if (next && !ctx) build();
     if (!ctx) return Promise.resolve();
@@ -315,7 +315,7 @@ export default function mount(live) {
     return b;
   }
   let remembered = null;
-  try { remembered = localStorage.getItem(STORE_KEY); } catch {   }
+  try { localStorage.removeItem(STORE_KEY); remembered = sessionStorage.getItem(STORE_KEY); } catch {   }
   if (remembered !== 'off' && !live.gate) {
     button.setAttribute('aria-pressed', 'true');
     wanted = true;
