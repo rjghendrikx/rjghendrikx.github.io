@@ -5,6 +5,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light dark">
 <title>Synclipse Support</title>
+<link rel="alternate" hreflang="en" href="https://www.ruudhendrikx.nl/synclipse/support/">
+<link rel="alternate" hreflang="nl" href="https://www.ruudhendrikx.nl/synclipse/nl/support/">
+<link rel="alternate" hreflang="x-default" href="https://www.ruudhendrikx.nl/synclipse/support/">
+<link rel="canonical" href="https://www.ruudhendrikx.nl/synclipse/support/">
 <style>
   :root { --bg: #ffffff; --text: #16181d; --muted: #5b616e; --rule: #e3e5ea; --accent: #b86e00; }
   @media (prefers-color-scheme: dark) {
@@ -39,7 +43,7 @@
 <p>The first time, tap Continue and allow the camera and microphone. Then:</p>
 <ol>
   <li>Find someone talking on the TV: news or a talk show, no music.</li>
-  <li>Point your iPhone at the TV and zoom in on the face: pinch, or tap a lens button. The frame around the face turns from amber to cyan when it is big enough, and the app says "Ready. Tap Film".</li>
+  <li>Turn your phone sideways and zoom in on the face: pinch, or tap a lens button. The Film button only works with the phone sideways. The frame around the face turns from amber to cyan when it is big enough, and the app says "Ready. Tap Film".</li>
   <li>Tap Film and keep the face in view until Synclipse stops by itself: as soon as the result is certain, at most a minute. Stay quiet: your voice confuses the measurement.</li>
   <li>Read the result: In sync, Slightly off or Out of sync, which way the sound is off and by roughly how much, and what to change.</li>
   <li>Changed a setting? Tap I changed it. Check again and film once more. Synclipse compares the new result with the one before: Closer than before, Same as before, Further off than before, That was the wrong way, or You went past it.</li>
@@ -64,12 +68,12 @@
 <p>Lips and voice never line up exactly, even when the TV is perfect: the mouth starts moving a little before the sound comes out. Synclipse corrects for that on average. The range shows how well the parts of this recording agree with each other: at least 30 ms either way, wider when they disagree. Two things come on top of that: every speaker's mouth leads the voice by a slightly different amount, and the show itself may be slightly off before it reaches your TV (broadcasters allow up to 40 ms early and 60 ms late). That is why a second measurement, on another show, helps. If you want a more precise number, use Fine-tune.</p>
 
 <h3>The sound is late. What do I do?</h3>
-<p>Lower the audio delay on the TV, soundbar or TV app by the amount the result says, and tap I changed it. Check again. Not sure where the setting is? Tap It's above 0 under the result: the guide shows where it is, per kind of device and per brand.</p>
-<p>Already at 0? Tap It's at 0, or I can't find it. Most TVs and soundbars can only delay sound, not speed it up, so lowering the delay can't fix it. Change the route the sound takes instead, and measure again after each change:</p>
+<p>Lower the audio delay on the TV, soundbar or TV app by the amount the result says, and tap I changed it. Check again. Not sure where the setting is? Under the result, tap "It's above 0, or I can't find it": the guide shows where it is, per kind of device and per brand.</p>
+<p>Already at 0? Tap "It's at 0". Most TVs and soundbars can only delay sound, not speed it up, so lowering the delay can't fix it. Change the way you play the film instead, and check again after each change:</p>
 <ul>
-  <li>switch off the soundbar's sound modes (surround, night mode, dialogue);</li>
+  <li>switch off the soundbar's sound modes (surround, night mode, clear voice);</li>
   <li>connect the soundbar by HDMI instead of optical or Bluetooth;</li>
-  <li>use the audio delay in the app that plays the film, if it has one (Infuse, VLC).</li>
+  <li>use the audio delay in the app that plays the film, if it has one (Kodi, VLC).</li>
 </ul>
 <p>The setting has different names per brand: audio delay, AV sync or lip sync. Look in the sound settings of your TV, soundbar or TV app.</p>
 
@@ -81,7 +85,7 @@
 <p>Parts of the recording gave different answers. It shows which way the sound seems to be off, but no number. Measure again before you change anything, on another show if you can.</p>
 
 <h3>Synclipse says "No clear result"</h3>
-<p>It does this instead of guessing, and it says nothing about your TV yet. Usually the face was too small, turned sideways, or out of view for part of the recording, or there was music or talking in the room. Zoom in on one person who faces the camera, pick speech without music, keep the face in the frame and stay quiet. Are you watching with headphones? A Quick check can't hear them. If it happens twice in a row, Synclipse offers Fine-tune with the test video instead.</p>
+<p>It does this instead of guessing, and it says nothing about your TV yet. Usually the face was too small, turned sideways, or out of view for part of the recording, or there was music or talking in the room. Zoom in on one person who faces the camera, pick speech without music, keep the face in the frame and stay quiet. Are you watching with headphones? A Quick check can't hear them. Under the message, Synclipse offers Fine-tune with the test video. The second time in a row, it first asks whether you play films from a USB stick or with Plex.</p>
 
 <h3>Does it work with headphones?</h3>
 <p>No. Synclipse measures the sound your iPhone's microphone hears in the room, so it cannot hear sound that plays in headphones.</p>
@@ -89,11 +93,12 @@
 <h3>What is Fine-tune?</h3>
 <p>Fine-tune measures with a test video instead of a person talking. Once a second, the video shows a white flash with a click at the same moment. Synclipse films it at a high frame rate and times each flash against its click, to within a few milliseconds for that way of playing. Two separate plays of the same video can differ by 30–40 ms (the TV's frame timing and the soundbar's buffer), so measure two or three times.</p>
 <ol>
-  <li>Do a Quick check. Under the result, tap "Want it precise? Fine-tune with the test video". The first time, a sheet explains it. After that, Fine-tune with a test video on the camera screen takes you straight there, and the ✕ on the Fine-tune label takes you back to Quick check. Synclipse always starts in Quick check.</li>
-  <li>Tap Save the test video and put the file where your TV can play it. When it plays, tap It's playing. Film it. (In Fine-tune you can get back to the video with Test video.)</li>
-  <li>Play the file on your TV the way you watch films: from a USB stick, Plex or a player app such as Infuse. Don't use YouTube or AirPlay: they send the sound along a different route, and the result would measure that route instead.</li>
-  <li>Aim the frame on the screen at the flash, hold still and tap Measure. It takes 7 seconds.</li>
+  <li>Hold your phone upright and tap "Fine-tune with the test video" under the camera. Some Quick check results also have a Fine-tune link under them. Until you have a Fine-tune result, a sheet explains the test video first; after that, you go straight to the Fine-tune camera. The ✕ on the Fine-tune label takes you back to Quick check. Synclipse always starts in Quick check.</li>
+  <li>On the sheet, tap "Save the test video" and put the file where your TV can play it. (In Fine-tune, with the phone upright, "Test video" opens the sheet again.)</li>
+  <li>Play the file on your TV the way you play your films: from a USB stick or with Plex. Not through YouTube or AirPlay: that is a different way of playing than your films. Subscription apps for films and series can't play the test video; if you watch that way, use Quick check. The test video lasts a minute. Start it again if it has ended.</li>
+  <li>When it plays, tap "It's playing. Film it" on the sheet. Turn your phone sideways and do what the app says: "Fit the TV inside the frame". Hold still and tap Measure. It takes 7 seconds.</li>
 </ol>
+<p>No regular flashes found? The first time, tap "How to play the test video" under the message. The second time in a row, the link there takes you back to Quick check.</p>
 <p>The result carries a FINE-TUNE badge and gives the delay in milliseconds. It includes the app that plays the video, so measure with the app or device you normally watch with.</p>
 
 <h3>Where are my recordings?</h3>
